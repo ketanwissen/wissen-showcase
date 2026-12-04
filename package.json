@@ -1,0 +1,11 @@
+{
+  "name": "wissen-showcase",
+  "version": "1.0.0",
+  "description": "WISSEN Showcase - frontend-only demo site (no npm dependencies) for the marketplace demo host",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/server.test.mjs"
+  }
+}

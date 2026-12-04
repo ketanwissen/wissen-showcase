@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wissen Showcase</title>
+  <meta name="description" content="Client demo environment delivered by the Wissen Cloud Accelerator Marketplace" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top" aria-label="Wissen Showcase home">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" /><path d="M9 12l5 16 6-12 6 12 5-16" /></svg>
+        <span>Wissen <strong>Showcase</strong></span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#platform">Platform</a>
+        <a href="#journey">Delivery</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#status" class="pill" id="nav-status"><span class="dot" aria-hidden="true"></span><span>Checking…</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Client demo environment</p>
+          <h1>From a single <span class="accent">wissen.yaml</span> to a live, secured application.</h1>
+          <p class="lead">
+            This site was built, security-scanned and deployed by the Wissen Cloud Accelerator Marketplace -
+            infrastructure, CI/CD and operations in one governed flow.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#journey">See how it was delivered</a>
+            <a class="btn ghost" href="#status">Live environment status</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Deployment summary">
+          <div class="card-head">
+            <span class="chip ok">Deployed</span>
+            <span class="muted" id="hero-env">environment</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Runtime</dt><dd>Docker on EC2</dd></div>
+            <div><dt>Access</dt><dd>HTTPS, own sub-domain</dd></div>
+            <div><dt>Egress</dt><dd>Allow-listed domains only</dd></div>
+            <div><dt>Availability</dt><dd>Demo hours, on schedule</dd></div>
+          </dl>
+          <div class="bar" role="img" aria-label="Pipeline complete"><span></span></div>
+          <p class="muted small">Plan · Scan · Approve · Provision · Build · Deploy · Verify</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="platform" class="section">
+      <div class="wrap">
+        <h2>What this environment gives a client demo</h2>
+        <p class="sub">Every capability below is declared in one file and enforced by the platform - nothing is configured by hand.</p>
+        <div class="grid">
+          <article class="tile">
+            <div class="icon" aria-hidden="true">⚙</div>
+            <h3>Sized by specification</h3>
+            <p>Ask for 4 vCPU and 8 GB; the platform picks the cheapest instance type that meets it and shows the monthly estimate before anything is created.</p>
+          </article>
+          <article class="tile">
+            <div class="icon" aria-hidden="true">🛡</div>
+            <h3>Secure by default</h3>
+            <p>Source, image and infrastructure scans gate every change. Inbound is HTTPS from approved networks only; no SSH.</p>
+          </article>
+          <article class="tile">
+            <div class="icon" aria-hidden="true">🌐</div>
+            <h3>One host, many apps</h3>
+            <p>Each app gets its own sub-domain and certificate on the same host - add the next demo without touching DNS.</p>
+          </article>
+          <article class="tile">
+            <div class="icon" aria-hidden="true">⏱</div>
+            <h3>Cost-aware</h3>
+            <p>The host stops outside demo hours and starts on schedule - or with one click in the portal before a meeting.</p>
+          </article>
+          <article class="tile">
+            <div class="icon" aria-hidden="true">🔗</div>
+            <h3>Integrations ready</h3>
+            <p>Outbound access is limited to what the demo needs: Jira, Confluence and approved LLM endpoints.</p>
+          </article>
+          <article class="tile">
+            <div class="icon" aria-hidden="true">📈</div>
+            <h3>Observable</h3>
+            <p>Host metrics, container logs and availability probes land on one dashboard; blocked egress is visible too.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="section alt">
+      <div class="wrap">
+        <h2>How this site was delivered</h2>
+        <p class="sub">The steps the platform recorded for this deployment - each one is visible in the marketplace request.</p>
+        <ol class="flow">
+          <li><span class="step">1</span><div><h3>Declare</h3><p>A wissen.yaml names the app, the demo host it runs on and the port it listens on.</p></div></li>
+          <li><span class="step">2</span><div><h3>Verify</h3><p>The platform checks the repository source, the target and the host before anything runs.</p></div></li>
+          <li><span class="step">3</span><div><h3>Build and scan</h3><p>Exact commit checked out, source scanned, image built and scanned - blocked on critical findings.</p></div></li>
+          <li><span class="step">4</span><div><h3>Ship</h3><p>The scanned image goes to the registry and starts on the host through a managed command - no SSH.</p></div></li>
+          <li><span class="step">5</span><div><h3>Publish and verify</h3><p>A route and certificate for the sub-domain, then a health check proves the right commit is live.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="agenda" class="section">
+      <div class="wrap two">
+        <div>
+          <h2>Suggested demo agenda</h2>
+          <p class="sub">Thirty minutes, end to end.</p>
+        </div>
+        <ul class="agenda">
+          <li><time>00:00</time><div><strong>The ask</strong><span>One wissen.yaml: host size, domain, allow-list, schedule.</span></div></li>
+          <li><time>05:00</time><div><strong>Governance</strong><span>Plan, cost estimate, security gate and approval.</span></div></li>
+          <li><time>12:00</time><div><strong>Delivery</strong><span>Build, scans and deployment - live in the request page.</span></div></li>
+          <li><time>20:00</time><div><strong>Operations</strong><span>Dashboard, logs, start/stop and clean-up.</span></div></li>
+          <li><time>25:00</time><div><strong>Questions</strong><span>Next steps for the client's own workloads.</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="status" class="section alt">
+      <div class="wrap">
+        <h2>Live environment status</h2>
+        <p class="sub">Read from this site's own health and version endpoints, right now.</p>
+        <div class="status-grid">
+          <div class="stat"><span class="label">Health</span><span class="value" id="st-health">…</span></div>
+          <div class="stat"><span class="label">Version</span><span class="value" id="st-version">…</span></div>
+          <div class="stat"><span class="label">Commit</span><span class="value mono" id="st-commit">…</span></div>
+          <div class="stat"><span class="label">Up since</span><span class="value" id="st-uptime">…</span></div>
+          <div class="stat"><span class="label">Response time</span><span class="value" id="st-latency">…</span></div>
+          <div class="stat"><span class="label">Served from</span><span class="value mono" id="st-host">…</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-row">
+      <span>Wissen Showcase · demo environment</span>
+      <span class="muted">Delivered by the Wissen Cloud Accelerator Marketplace</span>
+    </div>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
