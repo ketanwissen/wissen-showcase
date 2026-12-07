@@ -59,3 +59,11 @@ test('environment endpoint answers over HTTP', async () => {
   assert.equal(r.status, 200);
   assert.equal((await r.json()).app, 'wissen-showcase');
 });
+
+test('the page works under a path prefix (the platform serves it at /<app>-http/): no root-absolute asset or API URLs', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  const js = await readFile(new URL('../public/app.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(html, /(href|src)="\/[^/]/);
+  assert.doesNotMatch(js, /fetch\('\//);
+});

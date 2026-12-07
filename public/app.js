@@ -22,8 +22,8 @@ async function refresh() {
   const t0 = performance.now();
   try {
     const [h, v] = await Promise.all([
-      fetch('/healthz', { cache: 'no-store' }).then(r => r.json()),
-      fetch('/version', { cache: 'no-store' }).then(r => r.json()),
+      fetch('healthz', { cache: 'no-store' }).then(r => r.json()),
+      fetch('version', { cache: 'no-store' }).then(r => r.json()),
     ]);
     const ms = Math.round(performance.now() - t0);
     setHealth(h.status === 'ok', h.status === 'ok' ? 'Healthy' : 'Degraded');
@@ -83,7 +83,7 @@ function card(c) {
 
 async function loadEnvironment() {
   try {
-    const env = await fetch('/api/environment', { cache: 'no-store' }).then(r => r.json());
+    const env = await fetch('api/environment', { cache: 'no-store' }).then(r => r.json());
     const grid = $('infra-grid');
     grid.replaceChildren(...env.connections.map(card));
     grid.setAttribute('aria-busy', 'false');
