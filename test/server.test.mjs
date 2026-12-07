@@ -36,3 +36,26 @@ test('unknown paths fall back to the page; path traversal does not escape public
 test('only GET and HEAD', async () => {
   assert.equal((await fetch(`${base}/healthz`, { method: 'POST' })).status, 405);
 });
+
+test('environment: reports the connected infrastructure - never a secret value', async () => {
+  const { environment } = await import('../server.mjs');
+  const env = await environment({
+    NETWORK_ID: 'vpc-0abc', DB_HOST: 'db.local', DB_NAME: 'showcase', DB_SECRET_ARN: 'arn:aws:secretsmanager:x:1:secret:db',
+    APP_BUCKET_NAME: 'wissen-showcase-files-dev', AWS_SECRET_ACCESS_KEY: 'do-not-leak', AWS_ACCESS_KEY_ID: 'AKIA-do-not-leak',
+    AWS_ENDPOINT_URL: 'http://moto:5000',
+  });
+  const text = JSON.stringify(env);
+  assert.doesNotMatch(text, /do-not-leak|secretsmanager/);
+  const db = env.connections.find(c => c.id === 'database');
+  assert.equal(db.connected, true);
+  assert.deepEqual(db.values, { DB_HOST: 'db.local', DB_NAME: 'showcase' });
+  assert.deepEqual(db.secretReference, { name: 'DB_SECRET_ARN', set: true });
+  assert.equal(env.connections.find(c => c.id === 'events').connected, false);
+  assert.equal(env.runtime.cloud, 'Local fake AWS (Moto)');
+});
+
+test('environment endpoint answers over HTTP', async () => {
+  const r = await fetch(`${base}/api/environment`);
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).app, 'wissen-showcase');
+});

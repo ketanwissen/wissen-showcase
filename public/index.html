@@ -16,6 +16,7 @@
         <span>Wissen <strong>Showcase</strong></span>
       </a>
       <nav aria-label="Sections">
+        <a href="#infra">Infrastructure</a>
         <a href="#platform">Platform</a>
         <a href="#journey">Delivery</a>
         <a href="#agenda">Agenda</a>
@@ -45,13 +46,31 @@
             <span class="muted" id="hero-env">environment</span>
           </div>
           <dl class="facts">
-            <div><dt>Runtime</dt><dd>Docker on EC2</dd></div>
-            <div><dt>Access</dt><dd>HTTPS, own sub-domain</dd></div>
-            <div><dt>Egress</dt><dd>Allow-listed domains only</dd></div>
-            <div><dt>Availability</dt><dd>Demo hours, on schedule</dd></div>
+            <div><dt>Runtime</dt><dd id="hero-runtime">…</dd></div>
+            <div><dt>Cloud</dt><dd id="hero-cloud">…</dd></div>
+            <div><dt>Size</dt><dd id="hero-size">…</dd></div>
+            <div><dt>Connected</dt><dd id="hero-connected">…</dd></div>
           </dl>
           <div class="bar" role="img" aria-label="Pipeline complete"><span></span></div>
           <p class="muted small">Plan · Scan · Approve · Provision · Build · Deploy · Verify</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="infra" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Connected infrastructure</h2>
+            <p class="sub">Provisioned from this app's wissen.yaml and wired in by the platform - read live from the running app. Secret values never leave the server.</p>
+          </div>
+          <div class="meter" aria-live="polite">
+            <svg viewBox="0 0 36 36" class="ring" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="ring-bg" /><circle cx="18" cy="18" r="15.9" class="ring-fg" id="infra-ring" /></svg>
+            <div><strong id="infra-count">…</strong><span class="muted small">services connected</span></div>
+          </div>
+        </div>
+        <div class="infra-grid" id="infra-grid" aria-busy="true">
+          <div class="infra-card skeleton"></div><div class="infra-card skeleton"></div><div class="infra-card skeleton"></div>
         </div>
       </div>
     </section>
@@ -100,11 +119,11 @@
         <h2>How this site was delivered</h2>
         <p class="sub">The steps the platform recorded for this deployment - each one is visible in the marketplace request.</p>
         <ol class="flow">
-          <li><span class="step">1</span><div><h3>Declare</h3><p>A wissen.yaml names the app, the demo host it runs on and the port it listens on.</p></div></li>
-          <li><span class="step">2</span><div><h3>Verify</h3><p>The platform checks the repository source, the target and the host before anything runs.</p></div></li>
-          <li><span class="step">3</span><div><h3>Build and scan</h3><p>Exact commit checked out, source scanned, image built and scanned - blocked on critical findings.</p></div></li>
-          <li><span class="step">4</span><div><h3>Ship</h3><p>The scanned image goes to the registry and starts on the host through a managed command - no SSH.</p></div></li>
-          <li><span class="step">5</span><div><h3>Publish and verify</h3><p>A route and certificate for the sub-domain, then a health check proves the right commit is live.</p></div></li>
+          <li><span class="step">1</span><div><h3>Declare</h3><p>One wissen.yaml: the network, database, bucket, table and settings - and the app, its size and its alert rules.</p></div></li>
+          <li><span class="step">2</span><div><h3>Plan and approve</h3><p>Each piece gets a Terraform plan, a security scan and a cost estimate, then waits for its approval.</p></div></li>
+          <li><span class="step">3</span><div><h3>Provision</h3><p>The network first; the database joins it. Outputs become the app's settings - secrets only as references.</p></div></li>
+          <li><span class="step">4</span><div><h3>Build and scan</h3><p>Exact commit checked out, tests run in the build, source and image scanned - blocked on critical findings.</p></div></li>
+          <li><span class="step">5</span><div><h3>Deploy and verify</h3><p>Deployed with its CPU and memory limits, then a health check proves the right commit is live.</p></div></li>
         </ol>
       </div>
     </section>
