@@ -1,7 +1,11 @@
 # Grafana for a v1alpha4 deployment: the CloudWatch data source (the server's own role - no keys) and the WISSEN AWS App dashboard are
 # baked in. Sign-up and anonymous access are off (grafana.ini). The admin password is NOT here: it is a secret the deploy reads from SSM
 # on the server (hosting.container.secrets: GF_SECURITY_ADMIN_PASSWORD -> an SSM SecureString parameter).
-FROM grafana/grafana-oss:11.2.0
+FROM grafana/grafana-oss:13.0.2
+
+# latest Alpine fixes (the image scan blocks fixable CRITICAL findings); back to the image's own user below
+USER root
+RUN apk upgrade --no-cache
 
 COPY grafana.ini /etc/grafana/grafana.ini
 COPY provisioning /etc/grafana/provisioning
