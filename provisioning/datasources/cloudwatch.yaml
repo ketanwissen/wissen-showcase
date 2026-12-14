@@ -7,4 +7,4 @@ datasources:
     isDefault: true
     jsonData:
       authType: default             # the server's instance role (read-only CloudWatch access) - no access keys anywhere
-      defaultRegion: ap-south-1
+      defaultRegion: ${AWS_REGION}      # the region of the deployment: the platform passes it into the container (no region is built in)
