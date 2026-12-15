@@ -26,18 +26,23 @@
           "uid": "cloudwatch"
         },
         "query": {
-          "type": "dimensionValues",
+          "queryType": "resourceARNs",
+          "type": "resourceARNs",
           "region": "default",
-          "namespace": "AWS/ApplicationELB",
-          "metricName": "RequestCount",
-          "dimensionKey": "LoadBalancer"
+          "resourceType": "elasticloadbalancing:loadbalancer",
+          "tags": {
+            "wissen:managed-by": [
+              "wissencloudhyperscalermarketplace"
+            ]
+          }
         },
-        "refresh": 2,
+        "refresh": 1,
         "multi": false,
         "includeAll": false,
         "current": {},
         "sort": 1,
-        "description": ""
+        "description": "only load balancers that exist now (deleted ones stay in CloudWatch for ~2 weeks and are not listed here)",
+        "regex": "/loadbalancer.(.*)/"
       },
       {
         "name": "tg",
@@ -48,21 +53,23 @@
           "uid": "cloudwatch"
         },
         "query": {
-          "type": "dimensionValues",
+          "queryType": "resourceARNs",
+          "type": "resourceARNs",
           "region": "default",
-          "namespace": "AWS/ApplicationELB",
-          "metricName": "HealthyHostCount",
-          "dimensionKey": "TargetGroup",
-          "dimensionFilters": {
-            "LoadBalancer": "$lb"
+          "resourceType": "elasticloadbalancing:targetgroup",
+          "tags": {
+            "wissen:managed-by": [
+              "wissencloudhyperscalermarketplace"
+            ]
           }
         },
-        "refresh": 2,
+        "refresh": 1,
         "multi": false,
         "includeAll": false,
         "current": {},
         "sort": 1,
-        "description": "the service (one per service of the file)"
+        "description": "the service (one per service of the file) - live target groups only",
+        "regex": "/(targetgroup.*)/"
       },
       {
         "name": "instance",
@@ -73,18 +80,23 @@
           "uid": "cloudwatch"
         },
         "query": {
-          "type": "dimensionValues",
+          "queryType": "resourceARNs",
+          "type": "resourceARNs",
           "region": "default",
-          "namespace": "AWS/EC2",
-          "metricName": "CPUUtilization",
-          "dimensionKey": "InstanceId"
+          "resourceType": "ec2:instance",
+          "tags": {
+            "wissen:managed-by": [
+              "wissencloudhyperscalermarketplace"
+            ]
+          }
         },
-        "refresh": 2,
+        "refresh": 1,
         "multi": false,
         "includeAll": false,
         "current": {},
         "sort": 1,
-        "description": ""
+        "description": "the server - running servers only",
+        "regex": "/instance.(i-.*)/"
       },
       {
         "name": "loggroup",
