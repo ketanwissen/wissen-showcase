@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - name: CloudWatch
+    uid: cloudwatch                 # the dashboards refer to this uid
+    type: cloudwatch
+    access: proxy
+    isDefault: true
+    jsonData:
+      authType: default             # the server's instance role (read-only CloudWatch access) - no access keys anywhere
+      defaultRegion: ${AWS_REGION}      # the region of the deployment: the platform passes it into the container (no region is built in)
