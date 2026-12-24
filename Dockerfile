@@ -17,7 +17,8 @@ RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack 
  && apk upgrade --no-cache
 COPY --from=test /app/server.mjs ./
 COPY --from=test /app/public ./public
-USER node
+# numeric (= the image's "node" user): Kubernetes runAsNonRoot can only verify a NUMERIC user, a name is refused
+USER 1000:1000
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s CMD wget -q -O - http://127.0.0.1:8080/healthz || exit 1
 CMD ["node", "server.mjs"]
